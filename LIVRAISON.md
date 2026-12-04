@@ -14,6 +14,8 @@ Deux livrables indépendants :
 **Ouvrir :** double-clic sur `index.html`.
 **Mettre en ligne :** glisser le dossier complet sur Netlify Drop, Vercel, GitHub Pages ou n'importe quel hébergeur statique.
 
+Version **classique, simple et professionnelle** : 6 sections courtes (invitation, programme,
+lieu, galerie, présents, cadeaux), une seule information par écran, animations discrètes.
 Tout le contenu modifiable est dans `assets/js/config.js` (noms, date, lieu, programme, invités, cadeaux).
 Le guide détaillé est dans `README.md`.
 
@@ -38,6 +40,10 @@ Le guide détaillé est dans `README.md`.
 
 **Utilisation :** WhatsApp, Instagram/Facebook (recadrage 9:16 possible), YouTube, écran en salon,
 présentation client. Le numéro WhatsApp `+228 92 88 91 12` est affiché en fin de vidéo.
+
+> ℹ️ La vidéo montre des captures de la version précédente du site (plus détaillée).
+> Le site livré aujourd'hui est la version simplifiée ; les captures peuvent être
+> remplacées lors d'un prochain rendu (`promo/`).
 
 ### Modifier la vidéo
 

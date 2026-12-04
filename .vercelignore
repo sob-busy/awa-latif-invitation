@@ -1,6 +1,7 @@
-# Seul le site est déployé sur Vercel
-promo
-tools
-README.md
+# Seul le site est publié sur Vercel
+promo/
+tools/
 LIVRAISON.md
-.gitignore
+README.md
+video-promo-sobdev.mp4
+*.log

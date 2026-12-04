@@ -32,7 +32,8 @@ window.CONFIG = {
     mapsQuery: "Tokoin, Lomé, Togo",
     dressCode: "Pagne traditionnel",
     dressColors: ["#C6A15B", "#123B2E", "#A9502F"],
-    doorsOpen: "08h30"
+    doorsOpen: "08h30",
+    rsvpBy: "31 janvier 2027"
   },
 
   /* ---------- CONTACT / WHATSAPP ----------
@@ -77,13 +78,6 @@ window.CONFIG = {
     { name: "Serge & Bénédicte Kpodo",  side: "Latif",  role: "Voisins",              status: "confirme" },
     { name: "Akouvi Lawson",            side: "Amis",   role: "Caméra club",          status: "attente"  },
     { name: "Prince Agossou",           side: "Amis",   role: "Invité d'honneur",     status: "attente"  }
-  ],
-
-  /* ---------- LIVRE D'OR (messages de départ) ---------- */
-  messages: [
-    { name: "Yawa Dogbé",       text: "Deux belles âmes, une seule route. Que votre foyer soit une source de paix et de rires sans fin.", date: "12 nov. 2026" },
-    { name: "Komlan Attiogbé",  text: "Frère, je te souhaite tout le bonheur du monde. Awa, prends soin de lui… il en a besoin !", date: "18 nov. 2026" },
-    { name: "Fatoumata Bello",  text: "Le pagne sera beau, mais c'est votre amour qui sera le plus beau à regarder. Hâte d'y être.", date: "02 déc. 2026" }
   ],
 
   /* ---------- PROGRAMME ---------- */

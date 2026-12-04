@@ -1,8 +1,8 @@
 # Awa & Latif — Carte d'invitation digitale
 
-Site vitrine de mariage, 100 % statique (HTML / CSS / JavaScript), sans base de données
-et sans installation. Il suffit d'ouvrir `index.html` ou de déposer le dossier chez
-n'importe quel hébergeur.
+Site de mariage **classique, simple et professionnel**, 100 % statique
+(HTML / CSS / JavaScript), sans base de données et sans installation.
+Il suffit d'ouvrir `index.html` ou de déposer le dossier chez n'importe quel hébergeur.
 
 **Réalisation : SOB DEV — +228 92 88 91 12**
 
@@ -12,16 +12,14 @@ n'importe quel hébergeur.
 
 | Section | Ce qu'elle fait |
 |---|---|
-| **Hero** | Photo plein écran, compte à rebours en direct, appel à confirmer. |
-| **Invitation** | Carte digitale élégante + « Ajouter au calendrier » (fichier .ics) et « Partager ». |
-| **Notre histoire** | Récit du couple et chiffres clés animés. |
-| **Programme** | Déroulé de la journée en frise chronologique animée. |
-| **Lieu** | Carte stylisée Tokoin, bouton itinéraire Google Maps, copie de l'adresse. |
-| **Galerie** | Photos en mosaïque + visionneuse plein écran (clavier ← → Échap). |
-| **Les présents** | Liste des invités confirmés, filtres par famille, recherche instantanée. |
+| **Hero** | Photo plein écran, noms, date, compte à rebours, bouton pour confirmer. |
+| **Invitation** | Carte digitale : date, heure, lieu, tenue + « Ajouter au calendrier » (.ics) et « Partager ». |
+| **Programme** | Les 5 étapes du jour, en une ligne chacune. |
+| **Lieu** | Adresse, plan stylisé, itinéraire Google Maps, copie de l'adresse. |
+| **Galerie** | 4 photos + visionneuse plein écran (clavier ← → Échap). |
+| **Les présents** | Liste compacte des invités confirmés et en attente. |
 | **RSVP** | Formulaire qui envoie la confirmation sur WhatsApp **et** ajoute la personne à la liste. |
-| **Livre d'or** | Messages des invités, enregistrés dans le navigateur du visiteur. |
-| **Cadeaux** | Contribution pour les absents : Mobile Money, virement, message. |
+| **Cadeaux** | Contribution pour les absents : T-Money, Flooz, virement — avec bouton « Copier ». |
 | **Footer** | Signature **SOB DEV** + bouton WhatsApp. |
 
 Aucune donnée ne part sur un serveur : les réponses sont envoyées via WhatsApp,
@@ -43,6 +41,7 @@ couple: { bride: "Awa", groom: "Latif", hashtag: "#AwaEtLatif2027" }
 event: {
   dateISO: "2027-02-30",   // ← date technique (année-mois-jour)
   dateLabel: "30 Février 2027",
+  rsvpBy: "31 janvier 2027", // date limite affichée pour répondre
   ...
 }
 ```
@@ -77,6 +76,13 @@ guests: [
 - `side` : `"Awa"`, `"Latif"`, `"Amis"` ou `"Temoins"`
 - `status` : `"confirme"` ou `"attente"`
 
+### Le programme
+```js
+programme: [
+  { time: "09h00", title: "Le Dot", place: "Cour familiale · Tokoin" }
+]
+```
+
 ### Le numéro WhatsApp de réception des réponses
 ```js
 contact: { whatsapp: "22892889112" }  // format international, sans + ni espaces
@@ -100,9 +106,10 @@ Aucun build, aucune dépendance, aucun `npm install`.
 
 ## 4. Détails techniques
 
-- **Polices** : Cormorant Garamond, Jost, Great Vibes (Google Fonts, avec repli système).
-- **Images** : optimisées en JPEG progressif + WebP, chargement différé.
-- **Animations** : IntersectionObserver + requestAnimationFrame, aucune librairie.
+- **Polices** : Cormorant Garamond (titres) et Jost (texte), Google Fonts, avec repli système.
+- **Palette** : papier ivoire, vert émeraude, or discret.
+- **Images** : JPEG optimisés, chargement direct (4 photos seulement).
+- **Animations** : apparitions discrètes via IntersectionObserver, aucune librairie.
 - **Accessibilité** : navigation clavier, `aria-*`, respect de `prefers-reduced-motion`.
 - **Impression** : `Ctrl + P` imprime proprement la carte d'invitation.
 - **Mode capture** : ajoutez `?nofx` à l'URL pour figer les animations (utile pour
@@ -127,7 +134,6 @@ Ce modèle est déclinable pour : **mariage, baptême, anniversaire, dot,
 événement professionnel, lancement de produit**, avec en option :
 
 - album photo privé et galerie illimitée,
-- livre d'or modéré,
 - plan de table interactif,
 - plusieurs langues,
 - vidéo motion design de présentation,

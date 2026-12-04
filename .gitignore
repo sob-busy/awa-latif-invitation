@@ -13,3 +13,9 @@ promo/assets/audio/*.wav
 *.log
 .DS_Store
 Thumbs.db
+shots/
+tools/vercel-deploy.mjs
+
+# Vercel
+.vercel/
+.vercel-token
