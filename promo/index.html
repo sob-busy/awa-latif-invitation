@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="fr" data-composition-variables='[
+  {"id":"brand","type":"string","label":"Marque","default":"SOB DEV"},
+  {"id":"phone","type":"string","label":"Numéro WhatsApp","default":"+228 92 88 91 12"}
+]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>SOB DEV — Invitations digitales</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  :root{
+    --cream:#F7F1E6; --cream2:#EFE5D3; --paper:#FCF8F0;
+    --ink:#191410; --ink2:#4B4036; --ink3:#7A6C5D;
+    --gold:#C09A5B; --gold2:#E3C68E; --gold3:#9C7A3F;
+    --emerald:#0F3A2C; --emerald2:#174C3A; --emerald3:#071E17;
+    --terra:#A9502F;
+    --display:"Playfair Display", Georgia, serif;
+    --sans:"Montserrat", "Helvetica Neue", Arial, sans-serif;
+    --wax:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23C09A5B' stroke-width='.85'%3E%3Cpath d='M36 2 70 36 36 70 2 36Z'/%3E%3Cpath d='M36 14 58 36 36 58 14 36Z'/%3E%3Cpath d='M0 0h7M65 0h7M0 72h7M65 72h7'/%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='2.2' fill='%23C09A5B'/%3E%3C/svg%3E");
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:#071E17}
+  body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+  img{display:block}
+  #root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--emerald3)}
+  .scene{position:absolute;inset:0;overflow:hidden}
+  .scene .pad{position:absolute;inset:0;padding:120px}
+  .wax{position:absolute;inset:0;background-image:var(--wax);background-size:96px;opacity:.055;pointer-events:none}
+  .grain{
+    position:absolute;inset:0;pointer-events:none;z-index:60;opacity:.05;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .frame{position:absolute;inset:44px;border:1px solid rgba(192,154,91,.32);pointer-events:none;z-index:55}
+  .frame::before,.frame::after{content:"";position:absolute;width:26px;height:26px;border:1px solid var(--gold2)}
+  .frame::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+  .frame::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+
+  .label{
+    font-size:21px;letter-spacing:.42em;text-transform:uppercase;font-weight:600;color:var(--gold3);
+    display:flex;align-items:center;gap:20px;
+  }
+  .label i{display:block;width:52px;height:1px;background:currentColor;opacity:.7}
+  .label.on-dark{color:var(--gold2)}
+  .h1{font-family:var(--display);font-weight:400;font-size:104px;line-height:1.02;letter-spacing:-.015em;color:var(--cream)}
+  .h1 em{font-style:italic;color:var(--gold2)}
+  .h2{font-family:var(--display);font-weight:400;font-size:86px;line-height:1.04;letter-spacing:-.01em;color:var(--ink)}
+  .h2 em{font-style:italic;color:var(--gold3)}
+  .sub{font-size:30px;line-height:1.55;color:var(--ink3);font-weight:400}
+  .sub.on-dark{color:rgba(247,241,230,.72)}
+
+  /* ---------------- S1 ---------------- */
+  .s1__bg{position:absolute;inset:-60px}
+  .s1__bg img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+  .s1__shade{position:absolute;inset:0;background:
+    linear-gradient(90deg, rgba(5,16,12,.95) 0%, rgba(5,16,12,.82) 38%, rgba(5,16,12,.25) 72%, rgba(5,16,12,.45) 100%),
+    linear-gradient(0deg, rgba(5,16,12,.85), transparent 55%)}
+  .s1__content{position:absolute;left:130px;top:300px;width:1100px}
+  .s1__title{margin-top:34px}
+  .s1__title span{display:block;overflow:hidden}
+  .s1__title span b{display:block;font-weight:400}
+  .s1__tag{margin-top:46px;display:flex;align-items:center;gap:18px;font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,241,230,.62)}
+  .s1__tag b{width:8px;height:8px;background:var(--gold2);transform:rotate(45deg)}
+
+  /* ---------------- S2 ---------------- */
+  .s2{background:var(--cream)}
+  .s2 .pad{padding:110px 130px}
+  .s2__stats{position:absolute;left:130px;top:330px;width:800px}
+  .s2__row{display:flex;align-items:baseline;gap:34px;padding:26px 0;border-bottom:1px solid rgba(25,20,16,.12)}
+  .s2__num{font-family:var(--display);font-size:132px;line-height:.9;color:var(--gold3);min-width:240px}
+  .s2__row:nth-child(2) .s2__num{color:var(--terra)}
+  .s2__row:nth-child(3) .s2__num{color:var(--ink)}
+  .s2__txt{font-size:31px;color:var(--ink2);font-weight:400}
+  .s2__chats{position:absolute;right:120px;top:250px;width:560px;height:600px}
+  .chat{
+    position:absolute;background:#fff;border-radius:26px 26px 26px 8px;padding:26px 32px;
+    font-size:26px;color:var(--ink2);box-shadow:0 24px 60px -30px rgba(25,20,16,.55);
+    border:1px solid rgba(25,20,16,.06);
+  }
+  .chat b{display:block;font-size:18px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold3);margin-bottom:8px;font-weight:600}
+  .chat--1{top:40px;right:0;width:430px}
+  .chat--2{top:230px;right:80px;width:470px;border-radius:26px 26px 8px 26px;background:#DCF8C6}
+  .chat--3{top:430px;right:10px;width:400px}
+  .s2__note{position:absolute;left:130px;bottom:110px;font-family:var(--display);font-style:italic;font-size:34px;color:var(--ink3)}
+
+  /* ---------------- S3 ---------------- */
+  .s3{background:var(--emerald)}
+  .s3__text{position:absolute;left:120px;top:300px;width:640px}
+  .s3__browser{position:absolute;right:100px;top:180px;width:1080px;height:720px;
+    border-radius:16px;overflow:hidden;box-shadow:0 60px 140px -50px rgba(0,0,0,.85);
+    border:1px solid rgba(227,198,142,.25);background:#0b2c22}
+  .browser__bar{height:56px;background:#123227;display:flex;align-items:center;gap:10px;padding:0 22px;border-bottom:1px solid rgba(227,198,142,.14)}
+  .browser__dot{width:12px;height:12px;border-radius:50%;background:#3b5a4e}
+  .browser__dot:nth-child(1){background:#c96a5a}
+  .browser__dot:nth-child(2){background:#d3a94f}
+  .browser__dot:nth-child(3){background:#5f9a72}
+  .browser__url{margin-left:20px;font-size:17px;letter-spacing:.08em;color:rgba(247,241,230,.55);background:rgba(0,0,0,.25);padding:7px 22px;border-radius:20px}
+  .s3__shot{width:100%;height:608px;overflow:hidden}
+  .s3__shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
+
+  /* ---------------- S4 ---------------- */
+  .s4{background:var(--cream2)}
+  .s4__head{position:absolute;left:120px;top:110px}
+  .s4__cards{position:absolute;left:0;right:0;bottom:110px;height:560px}
+  .fcard{
+    position:absolute;width:620px;height:470px;background:var(--paper);
+    border:1px solid rgba(192,154,91,.45);padding:14px;
+    box-shadow:0 50px 100px -50px rgba(25,20,16,.65);
+  }
+  .fcard__shot{width:100%;height:340px;overflow:hidden;background:#e7dcc9}
+  .fcard__shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .fcard__cap{display:flex;align-items:center;justify-content:space-between;padding:18px 12px 6px}
+  .fcard__cap span{font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);font-weight:500}
+  .fcard__cap b{font-family:var(--display);font-size:24px;color:var(--gold3)}
+  .c1{left:110px;top:40px;transform:rotate(-5deg)}
+  .c2{left:660px;top:0;transform:rotate(1deg);z-index:3}
+  .c3{left:1210px;top:44px;transform:rotate(5deg);z-index:5}
+
+  /* ---------------- S5 ---------------- */
+  .s5{background:var(--emerald2)}
+  .s5__text{position:absolute;left:120px;top:300px;width:700px}
+  .s5__shot{position:absolute;right:90px;top:170px;width:980px;height:740px;overflow:hidden;
+    border:1px solid rgba(227,198,142,.3);box-shadow:0 60px 120px -50px rgba(0,0,0,.8)}
+  .s5__shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .s5__chips{position:absolute;left:120px;top:704px;display:flex;gap:18px}
+  .chip{background:rgba(247,241,230,.08);border:1px solid rgba(227,198,142,.4);color:var(--gold2);
+    padding:18px 30px;font-size:21px;letter-spacing:.2em;text-transform:uppercase}
+
+  /* ---------------- S6 ---------------- */
+  .s6{background:var(--cream)}
+  .s6__card{position:absolute;left:120px;top:190px;width:1080px;height:700px;background:var(--paper);
+    border:1px solid rgba(192,154,91,.45);padding:70px 80px;box-shadow:0 60px 130px -70px rgba(25,20,16,.55)}
+  .s6__tag{display:inline-block;background:var(--emerald);color:var(--gold2);font-size:17px;letter-spacing:.3em;
+    text-transform:uppercase;padding:10px 20px;margin-bottom:30px}
+  .s6__names{font-family:var(--display);font-size:82px;line-height:1;color:var(--ink)}
+  .s6__names em{color:var(--gold3);font-style:italic}
+  .s6__meta{font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-top:16px}
+  .s6__stats{display:flex;gap:70px;margin-top:64px;padding-top:40px;border-top:1px solid rgba(25,20,16,.12)}
+  .s6__stat b{display:block;font-family:var(--display);font-size:78px;line-height:1;color:var(--gold3)}
+  .s6__stat span{display:block;font-size:19px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-top:10px}
+  .s6__thumb{position:absolute;right:100px;top:300px;width:520px;height:660px;overflow:hidden;
+    border:10px solid var(--paper);box-shadow:0 50px 110px -50px rgba(25,20,16,.7);transform:rotate(4deg)}
+  .s6__thumb img{width:100%;height:100%;object-fit:cover;object-position:top center}
+
+  /* ---------------- S7 ---------------- */
+  .s7{background:var(--emerald3)}
+  .s7__text{position:absolute;left:120px;top:270px;width:700px}
+  .s7__list{margin-top:44px;display:flex;flex-direction:column;gap:22px}
+  .s7__li{display:flex;align-items:center;gap:20px;font-size:28px;color:rgba(247,241,230,.78)}
+  .s7__li i{width:10px;height:10px;background:var(--gold2);transform:rotate(45deg);display:block}
+  .s7__swatches{display:flex;gap:16px;margin-top:44px}
+  .sw{width:64px;height:64px;border-radius:50%;border:2px solid rgba(247,241,230,.35)}
+  .s7__album{position:absolute;right:110px;top:220px;width:820px;height:640px}
+  .s7__photo{position:absolute;width:360px;height:470px;overflow:hidden;border:8px solid var(--paper);
+    box-shadow:0 40px 90px -40px rgba(0,0,0,.8)}
+  .s7__photo img{width:100%;height:100%;object-fit:cover}
+  .p1{left:0;top:60px;transform:rotate(-7deg)}
+  .p2{left:240px;top:0;transform:rotate(2deg);z-index:2}
+  .p3{left:470px;top:70px;transform:rotate(8deg)}
+  .s7__badge{position:absolute;right:150px;bottom:120px;background:var(--gold2);color:var(--emerald3);
+    padding:18px 30px;font-size:20px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+
+  /* ---------------- S8 ---------------- */
+  .s8{background:var(--cream)}
+  .s8__head{position:absolute;left:120px;top:100px;width:1000px}
+  .s8__cols{position:absolute;left:120px;right:120px;top:360px;display:flex;gap:80px}
+  .s8__col{flex:1;background:var(--paper);border:1px solid rgba(25,20,16,.1);padding:52px 54px;position:relative}
+  .s8__col--win{border:2px solid var(--gold);background:#FFFBF2}
+  .s8__ct{font-size:23px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
+  .s8__price{font-family:var(--display);font-size:88px;line-height:1;margin-top:18px;color:var(--ink)}
+  .s8__price small{font-family:var(--sans);font-size:24px;letter-spacing:.14em;color:var(--ink3);margin-left:10px}
+  .s8__bar{height:16px;background:rgba(25,20,16,.1);margin-top:36px;position:relative;overflow:hidden}
+  .s8__bar i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--ink3);transform-origin:left}
+  .s8__col--win .s8__bar i{background:var(--gold)}
+  .s8__note{font-size:23px;color:var(--ink3);margin-top:22px}
+  .s8__badge{position:absolute;right:-40px;top:-44px;width:150px;height:150px;border-radius:50%;
+    background:var(--emerald);color:var(--gold2);display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-family:var(--display);font-size:52px;line-height:1;box-shadow:0 24px 50px -20px rgba(15,58,44,.7)}
+  .s8__badge span{font-family:var(--sans);font-size:16px;letter-spacing:.1em;margin-top:6px;color:rgba(247,241,230,.7);width:100%;text-align:center}
+  .s8__foot{position:absolute;left:120px;bottom:96px;font-size:24px;letter-spacing:.1em;color:var(--ink3);display:flex;gap:40px}
+  .s8__foot b{color:var(--gold3);font-weight:600}
+  .s8__save{position:absolute;left:120px;top:768px;display:flex;align-items:baseline;gap:22px}
+  .s8__save b{font-family:var(--display);font-weight:400;font-size:58px;line-height:1;color:var(--gold3)}
+  .s8__save span{font-size:26px;color:var(--ink2)}
+
+  /* ---------------- S9 ---------------- */
+  .s9{background:radial-gradient(120% 95% at 50% 44%, #15523D 0%, #0C2E24 44%, #071E17 100%)}
+  .s9__glow{position:absolute;left:50%;top:48%;width:1400px;height:1400px;margin:-700px 0 0 -700px;border-radius:50%;
+    background:radial-gradient(circle, rgba(192,154,91,.20) 0%, rgba(192,154,91,.07) 42%, rgba(192,154,91,0) 66%);
+    pointer-events:none}
+  .s9__inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .s9__mark{width:96px;height:96px;border:1px solid rgba(227,198,142,.5);border-radius:10px;
+    display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:56px;color:var(--gold2)}
+  .s9__brand{font-family:var(--display);font-size:52px;letter-spacing:.3em;color:var(--cream);margin-top:30px}
+  .s9__brand span{color:var(--gold2)}
+  .s9__svc{font-size:23px;letter-spacing:.24em;text-transform:uppercase;color:rgba(247,241,230,.55);margin-top:22px}
+  .s9__cta{font-size:20px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold2);margin-top:60px}
+  .s9__phone{font-family:var(--display);font-size:96px;color:var(--cream);margin-top:14px;letter-spacing:.02em}
+  .s9__wa{font-size:24px;letter-spacing:.2em;color:rgba(247,241,230,.6);margin-top:16px}
+  .s9__rule{width:120px;height:1px;background:var(--gold);opacity:.5;margin:44px auto}
+  .s9__small{font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,241,230,.42)}
+
+  .wipe{position:absolute;top:0;bottom:0;width:2px;background:var(--gold2);box-shadow:0 0 30px 3px rgba(227,198,142,.55),0 0 90px 12px rgba(227,198,142,.22);opacity:0;z-index:58}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="96.39" data-width="1920" data-height="1080">
+
+  <!-- ============ S1 · HOOK ============ -->
+  <div class="scene s1 clip" id="scene-s1" data-start="0" data-duration="5.1" data-track-index="0" data-layout-allow-overflow>
+    <div class="s1__bg" id="s1-bg"><img src="assets/img/hero.jpg" alt="" /></div>
+    <div class="s1__shade"></div>
+    <div class="s1__content">
+      <p class="label on-dark" id="s1-label"><i></i>SOB DEV · Invitations digitales</p>
+      <h1 class="h1 s1__title">
+        <span><b id="s1-l1">Votre mariage mérite</b></span>
+        <span><b id="s1-l2">mieux qu'une</b></span>
+        <span><b id="s1-l3"><em>affiche WhatsApp.</em></b></span>
+      </h1>
+      <div class="s1__tag" id="s1-tag"><b></b><span>Une invitation qui vous ressemble</span></div>
+    </div>
+    <div class="frame"></div>
+  </div>
+
+  <!-- ============ S2 · PROBLÈME ============ -->
+  <div class="scene s2 clip" id="scene-s2" data-start="5.1" data-duration="9.25" data-track-index="0">
+    <div class="wax"></div>
+    <div class="pad">
+      <p class="label" id="s2-label"><i></i>Le casse-tête</p>
+      <div class="s2__stats">
+        <div class="s2__row"><span class="s2__num" id="s2-n1">200</span><span class="s2__txt" id="s2-t1">invités à gérer</span></div>
+        <div class="s2__row"><span class="s2__num" id="s2-n2">40</span><span class="s2__txt" id="s2-t2">appels et messages</span></div>
+        <div class="s2__row"><span class="s2__num" id="s2-n3">1</span><span class="s2__txt" id="s2-t3">liste qui se perd</span></div>
+      </div>
+      <div class="s2__chats">
+        <div class="chat chat--1" id="s2-c1"><b>WhatsApp</b>C'est où déjà ?</div>
+        <div class="chat chat--2" id="s2-c2"><b>WhatsApp</b>Je viens avec ma femme ?</div>
+        <div class="chat chat--3" id="s2-c3"><b>WhatsApp</b>T'es sûr de la date ?</div>
+      </div>
+      <p class="s2__note" id="s2-note">Et des proches qui oublient la date.</p>
+    </div>
+  </div>
+
+  <!-- ============ S3 · SOLUTION ============ -->
+  <div class="scene s3 clip" id="scene-s3" data-start="14.35" data-duration="8.85" data-track-index="0">
+    <div class="wax"></div>
+    <div class="s3__text">
+      <p class="label on-dark" id="s3-label"><i></i>La solution</p>
+      <h2 class="h1" id="s3-title" style="margin-top:34px;font-size:88px">Une invitation<br />digitale, aussi<br /><em>élégante</em> qu'une<br />carte imprimée.</h2>
+      <p class="sub on-dark" id="s3-sub" style="margin-top:38px;width:560px">Accessible en un clic, depuis n'importe quel téléphone.</p>
+    </div>
+    <div class="s3__browser" id="s3-browser">
+      <div class="browser__bar">
+        <span class="browser__dot"></span><span class="browser__dot"></span><span class="browser__dot"></span>
+        <span class="browser__url">awa-et-latif.com</span>
+      </div>
+      <div class="s3__shot" id="s3-shot"><img src="assets/shots/hero.png" alt="" /></div>
+    </div>
+    <div class="frame"></div>
+  </div>
+
+  <!-- ============ S4 · FONCTIONNALITÉS ============ -->
+  <div class="scene s4 clip" id="scene-s4" data-start="23.2" data-duration="13.46" data-track-index="0">
+    <div class="wax"></div>
+    <div class="s4__head">
+      <p class="label" id="s4-label"><i></i>Tout est là</p>
+      <h2 class="h2" id="s4-title" style="margin-top:26px;font-size:78px">Un seul lien.<br /><em>Tout le mariage.</em></h2>
+    </div>
+    <div class="s4__cards">
+      <div class="fcard c1" id="s4-c1">
+        <div class="fcard__shot"><img src="assets/shots/invitation.png" alt="" /></div>
+        <div class="fcard__cap"><span>La carte</span><b>01</b></div>
+      </div>
+      <div class="fcard c2" id="s4-c2">
+        <div class="fcard__shot"><img src="assets/shots/presents.png" alt="" /></div>
+        <div class="fcard__cap"><span>Les présents en direct</span><b>02</b></div>
+      </div>
+      <div class="fcard c3" id="s4-c3">
+        <div class="fcard__shot"><img src="assets/shots/rsvp.png" alt="" /></div>
+        <div class="fcard__cap"><span>Confirmation WhatsApp</span><b>03</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ S5 · CADEAUX ============ -->
+  <div class="scene s5 clip" id="scene-s5" data-start="36.66" data-duration="8.9" data-track-index="0">
+    <div class="wax"></div>
+    <div class="s5__text">
+      <p class="label on-dark" id="s5-label"><i></i>Pour les absents</p>
+      <h2 class="h1" id="s5-title" style="margin-top:30px;font-size:92px">Absent,<br />mais <em>présent.</em></h2>
+      <p class="sub on-dark" id="s5-sub" style="margin-top:32px;width:600px">Un simple bouton pour offrir un cadeau par Mobile Money, en toute discrétion.</p>
+    </div>
+    <div class="s5__shot" id="s5-shot"><img src="assets/shots/cadeaux.png" alt="" /></div>
+    <div class="s5__chips">
+      <span class="chip" id="s5-chip1">T-Money</span>
+      <span class="chip" id="s5-chip2">Flooz</span>
+    </div>
+    <div class="frame"></div>
+  </div>
+
+  <!-- ============ S6 · EXEMPLE ============ -->
+  <div class="scene s6 clip" id="scene-s6" data-start="45.56" data-duration="9.6" data-track-index="0">
+    <div class="wax"></div>
+    <div class="s6__card" id="s6-card">
+      <span class="s6__tag" id="s6-tag">Exemple réalisé</span>
+      <h2 class="s6__names" id="s6-names">Abdoul <em>&amp;</em> Fatima</h2>
+      <p class="s6__meta" id="s6-meta">Mariage traditionnel · Lomé, Togo</p>
+      <div class="s6__stats">
+        <div class="s6__stat"><b id="s6-s1">+100</b><span>confirmations</span></div>
+        <div class="s6__stat"><b id="s6-s2">3 j</b><span>pour tout gérer</span></div>
+        <div class="s6__stat"><b id="s6-s3">0</b><span>appel répété</span></div>
+      </div>
+    </div>
+    <div class="s6__thumb" id="s6-thumb" style="background:url('assets/shots/invitation.png') top center/cover no-repeat"></div>
+  </div>
+
+  <!-- ============ S7 · PERSONNALISATION ============ -->
+  <div class="scene s7 clip" id="scene-s7" data-start="55.16" data-duration="10.24" data-track-index="0">
+    <div class="wax"></div>
+    <div class="s7__text">
+      <p class="label on-dark" id="s7-label"><i></i>Sur mesure</p>
+      <h2 class="h1" id="s7-title" style="margin-top:30px;font-size:96px">À votre<br /><em>image.</em></h2>
+      <div class="s7__list">
+        <div class="s7__li" id="s7-li1"><i></i>Vos couleurs, votre pagne</div>
+        <div class="s7__li" id="s7-li2"><i></i>Vos photos, votre histoire</div>
+        <div class="s7__li" id="s7-li3"><i></i>Album de mariage privé</div>
+      </div>
+      <div class="s7__swatches">
+        <span class="sw" id="s7-sw1" style="background:#C6A15B"></span>
+        <span class="sw" id="s7-sw2" style="background:#123B2E"></span>
+        <span class="sw" id="s7-sw3" style="background:#A9502F"></span>
+      </div>
+    </div>
+    <div class="s7__album">
+      <div class="s7__photo p1" id="s7-p1"><img src="assets/img/couple.jpg" alt="" /></div>
+      <div class="s7__photo p2" id="s7-p2"><img src="assets/img/ceremonie.jpg" alt="" /></div>
+      <div class="s7__photo p3" id="s7-p3"><img src="assets/img/save-the-date.jpg" alt="" /></div>
+    </div>
+    <div class="s7__badge" id="s7-badge">100 % personnalisé</div>
+    <div class="frame"></div>
+  </div>
+
+  <!-- ============ S8 · PRIX ============ -->
+  <div class="scene s8 clip" id="scene-s8" data-start="65.4" data-duration="15.05" data-track-index="0">
+    <div class="wax"></div>
+    <div class="s8__head">
+      <p class="label" id="s8-label"><i></i>Le calcul est simple</p>
+      <h2 class="h2" id="s8-title" style="margin-top:26px;font-size:80px">Combien ça<br /><em>vous économise ?</em></h2>
+    </div>
+    <div class="s8__cols">
+      <div class="s8__col" id="s8-col1">
+        <p class="s8__ct">Cartes imprimées · 200 ex.</p>
+        <p class="s8__price" id="s8-p1">150 000 <small>F CFA</small></p>
+        <div class="s8__bar"><i id="s8-b1"></i></div>
+        <p class="s8__note">+ réimpressions, + livraison, + oublis</p>
+      </div>
+      <div class="s8__col s8__col--win" id="s8-col2">
+        <p class="s8__ct">Site vitrine complet</p>
+        <p class="s8__price" id="s8-p2">75 000 <small>F CFA</small></p>
+        <div class="s8__bar"><i id="s8-b2"></i></div>
+        <p class="s8__note">Paiement unique · modifications incluses</p>
+        <div class="s8__badge" id="s8-badge">−50<span>d'économie</span></div>
+      </div>
+    </div>
+    <div class="s8__foot" id="s8-foot">
+      <span><b>✓</b> En ligne pour toujours</span>
+      <span><b>✓</b> Zéro impression</span>
+      <span><b>✓</b> Zéro oubli</span>
+    </div>
+    <div class="s8__save" id="s8-save"><b>75 000 F CFA</b><span>économisés dès la première commande</span></div>
+  </div>
+
+  <!-- ============ S9 · CTA ============ -->
+  <div class="scene s9 clip" id="scene-s9" data-start="80.45" data-duration="15.94" data-track-index="0">
+    <div class="s9__glow" id="s9-glow"></div>
+    <div class="wax"></div>
+    <div class="s9__inner">
+      <div class="s9__mark" id="s9-mark">S</div>
+      <div class="s9__brand" id="s9-brand">SOB <span>DEV</span></div>
+      <div class="s9__svc" id="s9-svc">Mariage · Baptême · Événement professionnel</div>
+      <div class="s9__rule" id="s9-rule"></div>
+      <div class="s9__cta" id="s9-cta">Écrivez-moi sur WhatsApp</div>
+      <div class="s9__phone" id="s9-phone">+228 92 88 91 12</div>
+      <div class="s9__wa" id="s9-wa">wa.me/22892889112</div>
+      <div class="s9__small" id="s9-small" style="margin-top:54px">Réponse sous 2 h · Devis gratuit</div>
+    </div>
+    <div class="frame"></div>
+  </div>
+
+  <!-- ============ CALQUES GLOBAUX ============ -->
+  <div class="wipe clip" id="wipe" data-start="0" data-duration="96.39" data-track-index="8" data-layout-ignore></div>
+  <div class="grain clip" id="grain-layer" data-start="0" data-duration="96.39" data-track-index="9" data-layout-ignore></div>
+
+  <audio id="mix" src="assets/audio/mix_final.wav" data-start="0" data-duration="96.39" data-volume="1"></audio>
+</div>
+
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  const D = 1;
+
+  /* ---------------- S1 ---------------- */
+  tl.fromTo("#s1-bg img", { scale: 1.06 }, { scale: 1.16, duration: 6.2, ease: "none" }, 0);
+  tl.fromTo("#s1-label", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .8, ease: "power3.out" }, .15);
+  tl.fromTo("#s1-l1", { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: 1.1, ease: "power4.out" }, .35);
+  tl.fromTo("#s1-l2", { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: 1.1, ease: "power4.out" }, .52);
+  tl.fromTo("#s1-l3", { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: 1.1, ease: "power4.out" }, .69);
+  tl.fromTo("#s1-tag", { opacity: 0 }, { opacity: 1, duration: .9, ease: "power2.out" }, 1.6);
+
+  /* ---------------- S2 ---------------- */
+  tl.fromTo("#s2-label", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: .7, ease: "power3.out" }, 5.35);
+  [["#s2-n1", "#s2-t1", 5.75], ["#s2-n2", "#s2-t2", 7.1], ["#s2-n3", "#s2-t3", 8.5]].forEach(([n, t, at]) => {
+    tl.fromTo(n, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .8, ease: "power4.out" }, at);
+    tl.fromTo(t, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: .7, ease: "power3.out" }, at + .12);
+  });
+  tl.fromTo("#s2-c1", { opacity: 0, y: 40, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .6, ease: "back.out(1.6)" }, 6.0);
+  tl.fromTo("#s2-c2", { opacity: 0, y: 40, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .6, ease: "back.out(1.6)" }, 7.5);
+  tl.fromTo("#s2-c3", { opacity: 0, y: 40, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .6, ease: "back.out(1.6)" }, 9.2);
+  tl.fromTo("#s2-note", { opacity: 0 }, { opacity: 1, duration: .8 }, 10.4);
+
+  /* ---------------- S3 ---------------- */
+  tl.fromTo("#s3-label", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: .7, ease: "power3.out" }, 14.6);
+  tl.fromTo("#s3-title", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1, ease: "power4.out" }, 14.85);
+  tl.fromTo("#s3-sub", { opacity: 0 }, { opacity: 1, duration: .8 }, 15.5);
+  tl.fromTo("#s3-browser", { opacity: 0, scale: .9, y: 60 }, { opacity: 1, scale: 1, y: 0, duration: 1.2, ease: "power3.out" }, 15.2);
+  tl.fromTo("#s3-shot img", { scale: 1.06, y: 0 }, { scale: 1.0, y: -6, duration: 7, ease: "none" }, 16.2);
+
+  /* ---------------- S4 ---------------- */
+  tl.fromTo("#s4-label", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: .7, ease: "power3.out" }, 23.45);
+  tl.fromTo("#s4-title", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .9, ease: "power4.out" }, 23.7);
+  tl.fromTo("#s4-c1", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: .9, ease: "power3.out" }, 25.6);
+  tl.fromTo("#s4-c2", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: .9, ease: "power3.out" }, 28.0);
+  tl.fromTo("#s4-c3", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: .9, ease: "power3.out" }, 30.6);
+  tl.fromTo(".fcard", { scale: 1 }, { scale: 1.035, duration: 4, ease: "sine.inOut" }, 33.0);
+
+  /* ---------------- S5 ---------------- */
+  tl.fromTo("#s5-label", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: .7, ease: "power3.out" }, 36.9);
+  tl.fromTo("#s5-title", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1, ease: "power4.out" }, 37.15);
+  tl.fromTo("#s5-sub", { opacity: 0 }, { opacity: 1, duration: .8 }, 37.9);
+  tl.fromTo("#s5-shot", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 1.1, ease: "power3.out" }, 37.4);
+  tl.fromTo("#s5-chip1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .5, ease: "back.out(2)" }, 39.2);
+  tl.fromTo("#s5-chip2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .5, ease: "back.out(2)" }, 39.55);
+
+  /* ---------------- S6 ---------------- */
+  tl.fromTo("#s6-card", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 1, ease: "power3.out" }, 45.8);
+  tl.fromTo("#s6-tag", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: .6, ease: "power2.out" }, 46.2);
+  tl.fromTo("#s6-names", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .9, ease: "power4.out" }, 46.4);
+  tl.fromTo("#s6-meta", { opacity: 0 }, { opacity: 1, duration: .7 }, 46.9);
+  tl.fromTo("#s6-thumb", { opacity: 0, x: 100, rotate: 9 }, { opacity: 1, x: 0, rotate: 4, duration: 1.1, ease: "power3.out" }, 46.6);
+  tl.fromTo(".s6__stat b", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .7, stagger: .22, ease: "power3.out" }, 47.4);
+  tl.fromTo(".s6__stat span", { opacity: 0 }, { opacity: 1, duration: .6, stagger: .22 }, 47.7);
+
+  /* ---------------- S7 ---------------- */
+  tl.fromTo("#s7-label", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: .7, ease: "power3.out" }, 55.45);
+  tl.fromTo("#s7-title", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1, ease: "power4.out" }, 55.7);
+  tl.fromTo(".s7__li", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: .6, stagger: .35, ease: "power3.out" }, 56.5);
+  tl.fromTo(".sw", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: .5, stagger: .12, ease: "back.out(2.4)" }, 57.0);
+  tl.fromTo("#s7-p1", { opacity: 0, y: 120, rotate: -16 }, { opacity: 1, y: 0, rotate: -7, duration: 1, ease: "power3.out" }, 56.3);
+  tl.fromTo("#s7-p2", { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 56.6);
+  tl.fromTo("#s7-p3", { opacity: 0, y: 120, rotate: 18 }, { opacity: 1, y: 0, rotate: 8, duration: 1, ease: "power3.out" }, 56.9);
+  tl.fromTo("#s7-badge", { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .6, ease: "back.out(1.8)" }, 58.4);
+
+  /* ---------------- S8 ---------------- */
+  tl.fromTo("#s8-label", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: .7, ease: "power3.out" }, 65.7);
+  tl.fromTo("#s8-title", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .9, ease: "power4.out" }, 65.95);
+  tl.fromTo("#s8-col1", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: .8, ease: "power3.out" }, 66.6);
+  tl.fromTo("#s8-b1", { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "power2.out" }, 67.0);
+  tl.fromTo("#s8-col2", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: .8, ease: "power3.out" }, 68.4);
+  tl.fromTo("#s8-b2", { scaleX: 0 }, { scaleX: .5, duration: 1.2, ease: "power2.out" }, 68.8);
+  tl.fromTo("#s8-badge", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: .7, ease: "back.out(2.2)" }, 69.6);
+  tl.fromTo("#s8-foot span", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .5, stagger: .25 }, 70.6);
+  tl.fromTo("#s8-save", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .8, ease: "power3.out" }, 71.2);
+
+  /* ---------------- S9 ---------------- */
+  tl.fromTo("#s9-mark", { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .8, ease: "back.out(1.8)" }, 80.8);
+  tl.fromTo("#s9-brand", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .8, ease: "power3.out" }, 81.1);
+  tl.fromTo("#s9-svc", { opacity: 0 }, { opacity: 1, duration: .8 }, 81.5);
+  tl.fromTo("#s9-rule", { scaleX: 0 }, { scaleX: 1, duration: .7, ease: "power2.out" }, 81.9);
+  tl.fromTo("#s9-cta", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .7, ease: "power3.out" }, 82.3);
+  tl.fromTo("#s9-phone", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .9, ease: "power4.out" }, 82.6);
+  tl.fromTo("#s9-wa", { opacity: 0 }, { opacity: 1, duration: .7 }, 83.2);
+  tl.fromTo("#s9-small", { opacity: 0 }, { opacity: 1, duration: .8 }, 83.8);
+
+  /* ---------------- respiration continue ---------------- */
+  tl.to("#s2-c1", { y: -7, duration: 1.8, ease: "sine.inOut", yoyo: true, repeat: 1 }, 10.9);
+  tl.to("#s2-c3", { y: 7, duration: 1.7, ease: "sine.inOut", yoyo: true, repeat: 1 }, 11.1);
+  tl.fromTo("#s5-shot img", { scale: 1 }, { scale: 1.05, duration: 6.2, ease: "sine.inOut" }, 39.4);
+  tl.to("#s5-chip1", { y: -5, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: 2 }, 40.2);
+  tl.fromTo("#s6-thumb", { scale: 1 }, { scale: 1.035, duration: 8, ease: "sine.inOut" }, 47.2);
+  tl.to("#s6-card", { y: -12, duration: 7.6, ease: "sine.inOut" }, 47.9);
+  tl.to("#s7-p1", { y: -16, duration: 6.2, ease: "sine.inOut" }, 58.6);
+  tl.to("#s7-p2", { y: -22, duration: 6.4, ease: "sine.inOut" }, 58.7);
+  tl.to("#s7-p3", { y: -14, duration: 6.0, ease: "sine.inOut" }, 58.8);
+  tl.fromTo(".s8__cols", { scale: 1 }, { scale: 1.014, duration: 9.4, ease: "sine.inOut" }, 70.9);
+  tl.to("#s8-badge", { y: -9, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: 3 }, 70.5);
+  tl.fromTo("#s9-glow", { scale: .86, opacity: .5 }, { scale: 1.18, opacity: 1, duration: 15.9, ease: "sine.inOut" }, 80.45);
+  tl.to("#s9-mark", { y: -6, duration: 3.4, ease: "sine.inOut", yoyo: true, repeat: 4 }, 81.8);
+
+  /* ---------------- transitions (filet d'or) ---------------- */
+  const cuts = [5.1, 14.35, 23.2, 36.66, 45.56, 55.16, 65.4, 80.45];
+  cuts.forEach((t) => {
+    tl.fromTo("#wipe", { x: -20, opacity: 0 }, { x: 1940, opacity: .85, duration: .55, ease: "power2.inOut" }, t - .28);
+    tl.set("#wipe", { opacity: 0 }, t + .3);
+  });
+
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>

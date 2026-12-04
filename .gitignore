@@ -1,0 +1,15 @@
+# Vidéo rendue : trop lourde pour Git — voir la release GitHub
+video-promo-sobdev.mp4
+
+# Rendu et artefacts HyperFrames
+promo/renders/
+promo/.hyperframes/
+promo/node_modules/
+
+# Pistes audio de travail (les MP3 de voix off sont conservés)
+promo/assets/audio/*.wav
+
+# Divers
+*.log
+.DS_Store
+Thumbs.db
